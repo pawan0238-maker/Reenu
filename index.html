@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Reenu ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(to right, #ff758c, #ff7eb3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial;
+  overflow: hidden;
+  text-align: center;
+  color: white;
+}
+
+.container {
+  max-width: 500px;
+}
+
+h1 {
+  font-size: 2.5rem;
+}
+
+#message {
+  font-size: 1.2rem;
+  margin-top: 15px;
+  min-height: 120px;
+}
+
+button {
+  padding: 12px 25px;
+  font-size: 18px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  margin: 10px;
+}
+
+#yesBtn {
+  background: red;
+  color: white;
+}
+
+#noBtn {
+  background: black;
+  color: white;
+  position: absolute;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Reenu ❤️</h1>
+  <div id="message"></div>
+
+  <h2>Kya ek baar milogi? 🙏</h2>
+
+  <button id="yesBtn">Haan ❤️</button>
+  <button id="noBtn">Nahi 😢</button>
+</div>
+
+<!-- Background Music -->
+<audio id="music" autoplay loop>
+  <source src="https://www2.cs.uic.edu/~i101/SoundFiles/StarWars60.wav" type="audio/wav">
+</audio>
+
+<script>
+// Typing effect
+const text = `Mujhe pata hai tum naraz ho...
+
+Shayad meri galtiyan bhi hain...
+
+Par sach bolu toh...
+tumhare bina sab adhura lagta hai 💔
+
+Tumne kaha tha na...
+"Bhindi banaungi aapke liye" 🥺
+
+Main abhi bhi wait kar raha hoon...
+sirf us bhindi ke liye nahi...
+tumhare liye ❤️`;
+
+let i = 0;
+function typeEffect() {
+  if (i < text.length) {
+    document.getElementById("message").innerHTML += text.charAt(i);
+    i++;
+    setTimeout(typeEffect, 40);
+  }
+}
+typeEffect();
+
+// No button troll
+const noBtn = document.getElementById("noBtn");
+
+const messages = [
+  "Please Reenu 🥺",
+  "Ek baar mil lo 💔",
+  "Itna gussa mat ho 😔",
+  "Main wait kar raha hoon…",
+  "Bhindi bhi reh gayi 😢"
+];
+
+let j = 0;
+
+noBtn.addEventListener("mouseover", () => {
+  noBtn.innerText = messages[j % messages.length];
+  j++;
+
+  const x = Math.random() * window.innerWidth;
+  const y = Math.random() * window.innerHeight;
+
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+});
+
+// YES click
+document.getElementById("yesBtn").onclick = () => {
+  document.body.innerHTML = `
+    <h1 style="margin-top:20%">
+      Thank you Reenu ❤️🥺<br><br>
+      Main wait karunga... bas ek baar mil lena 🙏
+    </h1>
+  `;
+};
+
+// floating hearts
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.innerHTML = "❤️";
+  heart.style.position = "absolute";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.top = "100vh";
+  heart.style.fontSize = "20px";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 3000);
+}, 300);
+</script>
+
+</body>
+</html>
